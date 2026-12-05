@@ -3,7 +3,9 @@
 # existing checker/plugin versions, rather than Nix's unrelated Python graph.
 extraRules: ''
   with_scripts 'python[0-9.]*' ruff check --ignore "$ruff_ignore" ${extraRules} .
-  run vulture . --min-confidence 80 --exclude '.venv,.direnv,build,dist'
+  # vulture takes a pattern without a * as '*pattern*' of the whole path, so
+  # 'build' left out every file of a checkout under /builds/ (GitLab's).
+  run vulture . --min-confidence 80 --exclude '*/.venv/*,*/.direnv/*,*/build/*,*/dist/*'
   if [ -e mypy.ini ] || [ -e .mypy.ini ] || has '[tool.mypy' pyproject.toml || has '[mypy]' setup.cfg; then
     run project_python -m mypy .
   else
