@@ -40,7 +40,6 @@ in
 
   quality = ''
     when mix.exs mix compile --warnings-as-errors
-    when mix.exs mix format --check-formatted
   '';
 
   style = ''

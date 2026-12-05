@@ -94,7 +94,7 @@ def list_languages(catalogue: dict, _arguments: dict) -> dict:
             for name, entry in sorted(catalogue.items())
         ],
         "note": "tests lists the modes `tests` has for that language: run is plain `tests`, the others are `tests --<mode>`. "
-        "Every language also gets typos, editorconfig-checker and gitleaks, and `architecture` for architecture.toml. "
+        "Every language also gets editorconfig-checker and gitleaks, and `architecture` for architecture.toml. "
         "architecture_reads names the readers `architecture` has for that language's sources, so architecture.toml applies to them. "
         "architecture_tools says the language also has a tool of its own that `architecture` runs after the rules.",
     }

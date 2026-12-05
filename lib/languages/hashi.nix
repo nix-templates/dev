@@ -51,13 +51,12 @@
   ];
 
   quality = ''
-    when_any '*.tf' terraform fmt -check -recursive
     when_any '*.tf' tflint --recursive
-    when_any '*.pkr.hcl' packer fmt -check -recursive .
   '';
 
   style = ''
     when_any '*.tf' terraform fmt -recursive
+    when_any '*.pkr.hcl' packer fmt -recursive .
   '';
 
   security = ''

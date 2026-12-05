@@ -44,7 +44,7 @@
   '';
 
   style = ''
-    run prettier --write --ignore-unknown --log-level warn .
+    run_prettier --write --ignore-unknown --log-level warn .
   '';
 
   architecture = [

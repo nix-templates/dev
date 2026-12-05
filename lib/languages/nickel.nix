@@ -15,7 +15,8 @@
   trivy = true;
 
   quality = ''
-    run_on '*.ncl' nickel format --check
+    # `nickel format` is `style`'s; here each file is type-checked.
+    for_each '*.ncl' nickel typecheck
   '';
 
   style = ''

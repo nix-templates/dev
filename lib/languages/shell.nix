@@ -28,7 +28,6 @@
   # first line names a shell: tools often have no extension.
   quality = ''
     on_shell_scripts shellcheck --external-sources
-    on_shell_scripts shfmt -d -i 2 -ci
   '';
 
   style = ''

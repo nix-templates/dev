@@ -27,7 +27,6 @@
 
   quality = ''
     when_any '*.clj' clj-kondo --lint .
-    run cljfmt check .
   '';
 
   style = ''

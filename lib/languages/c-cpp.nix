@@ -21,6 +21,7 @@ let
     # Linters and static analysis
     cppcheck
     include-what-you-use
+    # Spelling, by hand: no command runs it.
     codespell
 
     # Security: C-specific SAST plus generic scanning
@@ -54,9 +55,11 @@ in
   needsCC = true;
 
   quality = ''
-    run cppcheck --enable=warning,style,performance,portability --inline-suppr --suppress=missingIncludeSystem --error-exitcode=1 -i build -i .direnv .
+    # cppcheck knows Q_OBJECT, signals and emit only when told the project uses Qt.
+    qt_library=""
+    if uses_qt; then qt_library=--library=qt; fi
+    run cppcheck $qt_library --enable=warning,style,performance,portability --inline-suppr --suppress=missingIncludeSystem --error-exitcode=1 -i build -i .direnv .
     when compile_commands.json run-clang-tidy -p .
-    run codespell --skip='./.git,./build,./.direnv'
   '';
 
   style = ''

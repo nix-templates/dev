@@ -1,0 +1,16 @@
+# The rules `quality` leaves out of markdownlint, as a base the project's own
+# .markdownlint-cli2.* or .markdownlint.* file overrides rule by rule. They say
+# how prose should look, not whether the document is broken.
+config:
+  # Line length: a paragraph on one line and one wrapped by hand are both fine.
+  MD013: false
+  # Table column style: `| a | b |` over a plain `|---|---|` reads as a second style.
+  MD060: false
+  # Inline HTML: <br>, <kbd>, <details> and the like are part of Markdown.
+  MD033: false
+  # Bare URLs: a link written as itself.
+  MD034: false
+  # Emphasis used as a heading.
+  MD036: false
+  # First line a top-level heading: notes, changelogs and snippets start elsewhere.
+  MD041: false

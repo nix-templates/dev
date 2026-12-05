@@ -37,7 +37,6 @@
   ];
 
   quality = ''
-    when_any '*.tf' tofu fmt -check -recursive
     when_any '*.tf' tflint --recursive
   '';
 

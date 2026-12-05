@@ -26,7 +26,6 @@
 
   quality = ''
     when_any '*.swift' swiftlint lint --quiet
-    run swiftformat --lint .
   '';
 
   style = ''

@@ -21,7 +21,6 @@
 
   quality = ''
     when_any '*.cr' ameba
-    run crystal tool format --check
   '';
 
   style = ''

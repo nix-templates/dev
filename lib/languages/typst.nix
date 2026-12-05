@@ -20,7 +20,6 @@
   ];
 
   quality = ''
-    run_on '*.typ' typstyle --check
     when .vale.ini vale .
   '';
 

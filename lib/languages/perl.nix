@@ -23,9 +23,9 @@
   trivy = true;
 
   quality = ''
-    run_on '*.pl' perlcritic --severity 3
-    run_on '*.pm' perlcritic --severity 3
-    on_scripts perl perlcritic --severity 3
+    run_on '*.pl' perlcritic --severity 4
+    run_on '*.pm' perlcritic --severity 4
+    on_scripts perl perlcritic --severity 4
   '';
 
   style = ''

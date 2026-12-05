@@ -24,7 +24,6 @@
 
   quality = ''
     when dune-project dune build @check
-    when .ocamlformat dune build @fmt
   '';
 
   style = ''

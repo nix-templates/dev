@@ -106,7 +106,6 @@ in
     ];
     setup = "export KEMAL_ENV=test AMBER_ENV=test";
     quality = ''
-      run ${crystal}/bin/crystal tool format --check
       run ${pkgs.ameba}/bin/ameba
     '';
     style = "run ${crystal}/bin/crystal tool format";

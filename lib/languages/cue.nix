@@ -16,7 +16,6 @@
 
   quality = ''
     when cue.mod cue vet ./...
-    run cue fmt --check ./...
   '';
 
   style = ''

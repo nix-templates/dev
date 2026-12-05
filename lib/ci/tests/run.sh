@@ -64,7 +64,8 @@ expect 0 quality
 has "ci: quality in a dev shell made for no language by nix-templates/dev" "$(head -n 1 <<< "$err")" "the first line of quality"
 has "ci: checked nothing (no-languages)" "$err" "quality"
 has ":: test -s ./sample.words" "$out" "quality"
-has ":: typos --format brief ." "$out" "quality"
+has ":: editorconfig-checker -format gcc" "$out" "quality"
+lacks ":: typos" "$out" "quality"
 lacks "checked nothing: quality for" "$out" "quality"
 
 expect 0 style

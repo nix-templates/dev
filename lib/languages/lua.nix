@@ -28,7 +28,6 @@
   quality = ''
     when selene.toml selene .
     when .luacheckrc luacheck .
-    run stylua --check .
   '';
 
   style = ''
