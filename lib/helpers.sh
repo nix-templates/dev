@@ -247,6 +247,9 @@ js_exec() {
 # (UP031), dict() and set() calls (C401, C402, C408), re.I for re.IGNORECASE
 # (FURB167), nested ifs and withs (SIM102, SIM103, SIM108, SIM114, SIM117).
 # I001, the order of imports, is `style`'s, which sorts them.
+# Read by the ruff lines of the python, jupyter and pulumi modules, which not
+# every command has.
+# shellcheck disable=SC2034
 ruff_ignore=UP031,C401,C402,C408,FURB167,SIM102,SIM103,SIM108,SIM114,SIM117,I001
 
 # uses_qt: true when the project's C or C++ includes a Qt header.
