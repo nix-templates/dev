@@ -108,10 +108,32 @@ Language defaults make many checks conditional on a configuration file. No `deny
 no cargo-deny. No `.go-arch-lint.yml`, no go-arch-lint. A new project starts
 quiet and gets stricter as you add config.
 
-Default categories also include shared repository checks such as `typos`,
-`editorconfig-checker` and `gitleaks`. A discovered configured category replaces
-that category’s defaults, including its shared checks; review `dvt inspect` to
-see which tools will own it.
+Default categories also include shared repository checks: `editorconfig-checker`
+and `gitleaks`. A discovered configured category replaces that category’s
+defaults, including its shared checks; review `dvt inspect` to see which tools
+will own it.
+
+`style` is the formatters and `quality` is the linters, so a finding shows up
+once, in the command named after it. `style --check` runs every formatter on a
+copy and fails when a file would change; `quality` does not run them again.
+
+Some rules stay out of `quality` because they report taste, not mistakes:
+
+- No spell checker. `typos` and `codespell` are in the shell for when you want
+  them, but a project in two languages or full of names mostly gets told its
+  right words are wrong.
+- `editorconfig-checker` checks encoding, line endings, the final newline and
+  trailing spaces. Indentation and line length belong to the formatters.
+- ruff runs its defaults minus the rules that only pick one way of writing the
+  same thing (`%` formatting, `dict()` calls, `re.I`, nested `if` and `with`).
+  The list is `ruff_ignore` in [`lib/helpers.sh`](./lib/helpers.sh).
+- markdownlint starts from [`lib/config/defaults.markdownlint-cli2.yaml`](./lib/config/defaults.markdownlint-cli2.yaml):
+  no line length, table style, inline HTML, bare URLs, bold headings or
+  first-line heading. Your own `.markdownlint-cli2.yaml` still overrides it.
+- perlcritic runs at severity 4.
+- qmllint gets Qt's own modules. The warnings that need your project's own
+  modules and C++ types stay off until a `.qmllint.ini` (which
+  `qt_add_qml_module` writes) says otherwise.
 
 A command says what it left out. Every tool it skips gets a line,
 `:: skipping cargo-deny (no deny.toml here)`. And when nothing at all ran for
@@ -360,7 +382,7 @@ ci: checked nothing (language): tests ran nothing for python
 
 | Case | What happened |
 | :--- | :--- |
-| `no-languages` | None of the languages here was found, so only `typos`, `editorconfig-checker` and `gitleaks` ran. |
+| `no-languages` | None of the languages here was found, so only `editorconfig-checker` and `gitleaks` ran. |
 | `no-tool` | The command ran no tool at all. |
 | `language` | A language has tools for this command and none of them ran. Python without tests, say. |
 | `no-layer-files` | `architecture` read files and `architecture.toml` puts none of them in a layer. |

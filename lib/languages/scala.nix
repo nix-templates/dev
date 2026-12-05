@@ -27,7 +27,6 @@
   trivy = true;
 
   quality = ''
-    when .scalafmt.conf scalafmt --test
     when .scalafix.conf scalafix --check
   '';
 

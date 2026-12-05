@@ -60,7 +60,7 @@ in
   };
 
   quality = ''
-    run ruff check .
+    run ruff check --ignore "$ruff_ignore" .
     when pyproject.toml mypy .
   '';
 

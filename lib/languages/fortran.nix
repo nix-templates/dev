@@ -21,7 +21,6 @@
 
   quality = ''
     when fpm.toml fpm build
-    run_on '*.f90' fprettify --diff
   '';
 
   style = ''

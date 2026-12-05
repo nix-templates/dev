@@ -35,12 +35,10 @@
   quality = ''
     run statix check .
     run deadnix --fail .
-    run_on '*.nix' nixfmt --check
   '';
 
   style = ''
     run_on '*.nix' nixfmt
-    run statix fix .
   '';
 
   tests = {

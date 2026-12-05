@@ -26,7 +26,7 @@
 
   quality = ''
     run yamllint --strict .
-    run markdownlint-cli2 '**/*.md'
+    run markdownlint-cli2 --config ${../config/defaults.markdownlint-cli2.yaml} '**/*.md'
     when .github/workflows actionlint
   '';
 

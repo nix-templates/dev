@@ -15,7 +15,6 @@
 
   quality = ''
     when pubspec.yaml dart analyze --fatal-infos
-    run dart format --output=none --set-exit-if-changed .
   '';
 
   style = ''

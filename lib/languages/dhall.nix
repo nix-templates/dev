@@ -20,7 +20,6 @@
 
   quality = ''
     for_each '*.dhall' dhall lint --check --file
-    for_each '*.dhall' dhall format --check --file
   '';
 
   style = ''

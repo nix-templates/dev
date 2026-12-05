@@ -17,6 +17,7 @@ let
 
     # Linters and tests
     cppcheck
+    # Spelling, by hand: no command runs it.
     codespell
     gtest
     lcov
@@ -57,9 +58,14 @@ in
   '';
 
   quality = ''
-    run cppcheck --enable=warning,style,performance,portability --inline-suppr --suppress=missingIncludeSystem --error-exitcode=1 -i .pio -i .direnv .
+    # cppcheck knows Q_OBJECT, signals and emit only when told the project uses Qt.
+    # The suppressed ids only suggest another way to write working code: an STL
+    # algorithm for a loop, a const reference for a returned member, a local
+    # named like a member function, a static or const member, an initializer list.
+    qt_library=""
+    if uses_qt; then qt_library=--library=qt; fi
+    run cppcheck $qt_library --enable=warning,style,performance,portability --inline-suppr --suppress=missingIncludeSystem --suppress=useStlAlgorithm --suppress=returnByReference --suppress=shadowFunction --suppress=functionStatic --suppress=functionConst --suppress=useInitializationList --error-exitcode=1 -i .pio -i .direnv .
     when compile_commands.json run-clang-tidy -p .
-    run codespell --skip='./.git,./.pio,./.platformio,./.direnv'
   '';
 
   style = ''

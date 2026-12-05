@@ -27,11 +27,11 @@
   ];
 
   quality = ''
-    run markdownlint-cli2 '**/*.md'
+    run markdownlint-cli2 --config ${../config/defaults.markdownlint-cli2.yaml} '**/*.md'
     when .vale.ini vale .
   '';
 
   style = ''
-    run prettier --write --log-level warn '**/*.md'
+    run_prettier --write --log-level warn '**/*.md'
   '';
 }

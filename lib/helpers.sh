@@ -241,3 +241,55 @@ js_exec() {
     *) npx --no-install "$@" ;;
   esac
 }
+
+# The ruff rules `quality` leaves out. Ruff's defaults now hold some 400
+# rules, and these only ask for one way of writing the same thing: %-formatting
+# (UP031), dict() and set() calls (C401, C402, C408), re.I for re.IGNORECASE
+# (FURB167), nested ifs and withs (SIM102, SIM103, SIM108, SIM114, SIM117).
+# I001, the order of imports, is `style`'s, which sorts them.
+# Read by the ruff lines of the python, jupyter and pulumi modules, which not
+# every command has.
+# shellcheck disable=SC2034
+ruff_ignore=UP031,C401,C402,C408,FURB167,SIM102,SIM103,SIM108,SIM114,SIM117,I001
+
+# uses_qt: true when the project's C or C++ includes a Qt header.
+uses_qt() {
+  local file
+  while IFS= read -r file; do
+    if grep -qsE '^[[:space:]]*#[[:space:]]*include[[:space:]]*<Q[A-Za-z]' "$file"; then
+      return 0
+    fi
+  done < <(
+    collect '*.cpp'
+    collect '*.cc'
+    collect '*.cxx'
+    collect '*.h'
+    collect '*.hpp'
+  )
+  return 1
+}
+
+# run_prettier args...: prettier, kept off files that only look like its
+# languages by their name: Qt's QML JavaScript, whose `.pragma library` and
+# `.import` lines are not JavaScript, and Qt Linguist translations, `*.ts` files
+# that are XML. The project's .gitignore and .prettierignore still apply. The
+# list is written here and not in a temporary folder: prettier reads a pattern
+# with a slash in it from the folder its ignore file is in.
+run_prettier() {
+  local skip file
+  skip=$(mktemp ./.prettierignore-dvt.XXXXXX)
+  {
+    while IFS= read -r file; do
+      if grep -qsE '^[[:space:]]*\.(pragma|import)[[:space:]]' "$file"; then
+        echo "/${file#./}"
+      fi
+    done < <(collect '*.js')
+    while IFS= read -r file; do
+      if head -c 256 "$file" | grep -qsE '^<\?xml|<!DOCTYPE TS>'; then
+        echo "/${file#./}"
+      fi
+    done < <(collect '*.ts')
+  } > "$skip"
+  run prettier --ignore-path .gitignore --ignore-path .prettierignore --ignore-path "$skip" "$@"
+  rm -f "$skip"
+}

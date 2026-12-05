@@ -45,7 +45,7 @@
 
   style = ''
     when biome.json biome format --write .
-    run prettier --write --ignore-unknown --log-level warn .
+    run_prettier --write --ignore-unknown --log-level warn .
   '';
 
   architecture = [

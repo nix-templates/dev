@@ -58,13 +58,13 @@
 
   quality = ''
     when go.mod golangci-lint run ./...
-    when_any '*.py' ruff check .
+    when_any '*.py' ruff check --ignore "$ruff_ignore" .
   '';
 
   style = ''
     run gofumpt -l -w .
     when_any '*.py' ruff format .
-    run prettier --write --ignore-unknown --log-level warn .
+    run_prettier --write --ignore-unknown --log-level warn .
   '';
 
   security = ''

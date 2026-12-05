@@ -18,7 +18,9 @@
   trivy = true;
 
   quality = ''
-    run zig fmt --check .
+    # Each file parsed and checked for the errors zig finds without building;
+    # `zig fmt` is `style`'s.
+    for_each '*.zig' zig ast-check
   '';
 
   style = ''

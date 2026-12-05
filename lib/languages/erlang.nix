@@ -21,7 +21,6 @@
 
   quality = ''
     when rebar.config rebar3 dialyzer
-    run_on '*.erl' erlfmt --check
   '';
 
   style = ''

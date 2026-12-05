@@ -33,7 +33,6 @@
   quality = ''
     run_on '*.sv' verible-verilog-lint
     run_on '*.v' verible-verilog-lint
-    run_on '*.sv' verible-verilog-format --verify
   '';
 
   style = ''

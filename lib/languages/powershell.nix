@@ -15,9 +15,9 @@
   semgrep = true;
   trivy = true;
 
-  style = ''
-    run typos --write-changes .
-  '';
+  # No style: PowerShell's formatter (PSScriptAnalyzer's Invoke-Formatter) is a
+  # module pwsh installs for itself, and nixpkgs has none, so `style` says it
+  # checked nothing for powershell.
 
   tests = {
     run = [

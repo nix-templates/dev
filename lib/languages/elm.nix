@@ -30,7 +30,6 @@
   trivy = true;
 
   quality = ''
-    when src elm-format --validate src
     when review/elm.json elm-review
   '';
 

@@ -17,7 +17,6 @@
 
   quality = ''
     when gleam.toml gleam check
-    when gleam.toml gleam format --check .
   '';
 
   style = ''

@@ -21,7 +21,6 @@
 
   quality = ''
     for_each '*.nim' nim check --hints:off
-    run_on '*.nim' nph --check
   '';
 
   style = ''

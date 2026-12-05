@@ -87,10 +87,13 @@ assert lib.assertMsg (
   };
 
   # ruff finds *.py by itself. A script with no extension has to be named.
+  # $ruff_ignore (lib/helpers.sh) is the rules left out: taste, and import order.
   quality = ''
-    with_scripts 'python[0-9.]*' ruff check .
+    with_scripts 'python[0-9.]*' ruff check --ignore "$ruff_ignore" .
     when pyproject.toml mypy .
-    run vulture . --min-confidence 80 --exclude '.venv,.direnv,build,dist'
+    # vulture takes a pattern without a * as '*pattern*' of the whole path, so
+    # 'build' left out every file of a checkout under /builds/ (GitLab's).
+    run vulture . --min-confidence 80 --exclude '*/.venv/*,*/.direnv/*,*/build/*,*/dist/*'
   '';
 
   style = ''
